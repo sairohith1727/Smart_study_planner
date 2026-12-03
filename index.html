@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow — Make time for what matters</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="#" id="brandHome"><span class="brand-icon">s</span> studyflow</a>
+      <div class="d-flex align-items-center gap-3">
+        <span class="nav-note d-none d-sm-inline">A calmer way to stay on track</span>
+        <button class="btn btn-sm btn-outline-dark rounded-pill px-3" id="navStart">Open planner</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="welcomeView" class="welcome-view">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL STUDY SPACE</div>
+            <h1>Make room for<br><span>great work.</span></h1>
+            <p class="hero-text">A simple place to organise assignments, keep track of deadlines and make steady progress — one task at a time.</p>
+            <button class="btn btn-primary btn-lg rounded-pill px-4" id="startButton">Open my planner <span aria-hidden="true">→</span></button>
+            <div class="hero-foot"><span class="check-mark">✓</span> No account needed <span class="foot-divider">·</span> Your tasks stay in this browser</div>
+          </div>
+          <div class="preview-wrap" aria-label="Preview of the StudyFlow planner">
+            <div class="preview-glow"></div>
+            <div class="preview-card">
+              <div class="preview-top"><div><small>MONDAY, 09:41 AM</small><h3>Good morning!</h3><p>Here's your focus for today.</p></div><div class="avatar">S</div></div>
+              <div class="preview-stats"><div><small>Tasks today</small><strong>04</strong></div><div><small>Completed</small><strong>02</strong></div></div>
+              <div class="preview-progress"><div class="d-flex justify-content-between"><span>Daily progress</span><b>50%</b></div><div class="mini-track"><i></i></div></div>
+              <div class="preview-task done"><span class="fake-check">✓</span><div><b>Read chapter 3</b><small>Biology · 9:00 AM</small></div><em>Done</em></div>
+              <div class="preview-task"><span class="fake-check"></span><div><b>Practice exercises</b><small>Mathematics · 11:30 AM</small></div><em class="up-next">Next</em></div>
+              <div class="preview-task"><span class="fake-check"></span><div><b>Prepare presentation</b><small>English · 2:00 PM</small></div><em class="later">Later</em></div>
+            </div>
+            <div class="floating-note"><span>✦</span><div><b>Small steps add up</b><small>Keep your momentum going.</small></div></div>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div><span class="feature-icon">◷</span><b>Know your deadlines</b><small>Keep due dates in sight.</small></div>
+          <div><span class="feature-icon">✓</span><b>See your progress</b><small>Celebrate every task done.</small></div>
+          <div><span class="feature-icon">⌕</span><b>Stay organised</b><small>Find tasks when you need them.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plannerView" class="planner-view d-none">
+      <div class="container py-4 py-lg-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div><button class="back-link mb-3" id="backHome">← Back to home</button><div class="eyebrow">YOUR WORKSPACE</div><h1 class="h2 fw-bold mb-1">Your study planner</h1><p class="text-secondary mb-0">A clear plan makes a better study day.</p></div>
+          <div class="date-chip" id="todayLabel">Today</div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3"><div class="stat-card"><small>Total tasks</small><strong id="totalCount">0</strong><span>All your study tasks</span></div></div>
+          <div class="col-6 col-xl-3"><div class="stat-card"><small>Completed</small><strong id="completedCount">0</strong><span>Tasks you've finished</span></div></div>
+          <div class="col-6 col-xl-3"><div class="stat-card"><small>Pending</small><strong id="pendingCount">0</strong><span>Still on your list</span></div></div>
+          <div class="col-6 col-xl-3"><div class="stat-card"><small>Overdue</small><strong id="overdueCount">0</strong><span>Past their due date</span></div></div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4"><div class="surface-card h-100">
+            <div class="section-kicker">ADD SOMETHING NEW</div><h2 class="h5 fw-bold mb-4">Create a study task</h2>
+            <form id="taskForm">
+              <label class="form-label" for="taskTitle">Task name</label><input class="form-control mb-3" id="taskTitle" maxlength="80" placeholder="e.g. Revise algebra chapter" required>
+              <label class="form-label" for="subject">Subject</label><input class="form-control mb-3" id="subject" maxlength="35" placeholder="e.g. Mathematics" required>
+              <div class="row g-2 mb-3"><div class="col-7"><label class="form-label" for="dueDate">Due date</label><input class="form-control" type="date" id="dueDate" required></div><div class="col-5"><label class="form-label" for="priority">Priority</label><select class="form-select" id="priority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
+              <button class="btn btn-primary w-100 rounded-3 py-2" type="submit">＋ Add task</button>
+              <p class="save-note mt-3 mb-0">Your tasks are saved automatically in this browser.</p>
+            </form>
+          </div></div>
+          <div class="col-lg-8"><div class="surface-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><div class="section-kicker">YOUR SCHEDULE</div><h2 class="h5 fw-bold mb-0">Study tasks</h2></div><div class="progress-wrap"><div class="d-flex justify-content-between"><small>Overall progress</small><b id="progressText">0%</b></div><div class="progress"><div id="progressBar" class="progress-bar" style="width:0%"></div></div></div></div>
+            <div class="row g-2 mb-3"><div class="col-md-7"><input class="form-control" id="searchInput" type="search" placeholder="Search tasks or subjects..."></div><div class="col-md-5"><select class="form-select" id="filterSelect"><option>All</option><option>Pending</option><option>Completed</option><option>Overdue</option></select></div></div>
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyState" class="empty-state"><div class="empty-check">✓</div><h3 class="h6 fw-bold">Your planner is ready</h3><p class="text-secondary small mb-0">Add your first task to get started.</p></div>
+          </div></div>
+        </div>
+        <footer class="text-center small text-secondary mt-4">StudyFlow · Plan with purpose. Progress with confidence.</footer>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
